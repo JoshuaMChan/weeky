@@ -698,6 +698,115 @@ html {
   display: none;
 }
 
+/* ── Foldable / compact tablet layout (e.g. unfolded Pixel Fold) ── */
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  :root {
+    --layout-offset: 2.25rem;
+    --time-gutter: 2.65rem;
+    --event-font-size: 0.625rem;
+    --event-label-height: 0.75rem;
+    --grid-top-padding: calc(var(--event-label-height) + 6px);
+    --grid-bottom-padding: calc(var(--event-label-height) + 8px);
+    --hour-height: clamp(
+      46px,
+      (100dvh - var(--layout-offset) - var(--grid-top-padding) - var(--grid-bottom-padding)) / var(--hour-count),
+      72px
+    );
+  }
+
+  .page {
+    padding: 0;
+    max-width: none;
+  }
+
+  .calendar {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .calendar-scroll {
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .calendar-inner {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .day-head {
+    padding: 0.45rem 0.15rem;
+    font-size: 0.625rem;
+  }
+
+  .hour-label {
+    padding-right: 5px;
+    font-size: 0.5625rem;
+  }
+
+  .hour-label--end span {
+    right: 5px;
+  }
+
+  .event {
+    --gap: 2px;
+  }
+
+  .event--block {
+    padding: 2px 4px;
+    line-height: 1.15;
+  }
+
+  .event--block .event-title {
+    line-height: 1.15;
+  }
+
+  .event--block.t-salad .event-title,
+  .event--block.t-japan .event-title {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .event--block .event-time {
+    font-size: 0.5625rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .event--block.t-commute .event-logo {
+    height: 0.65rem;
+  }
+
+  .event--block.t-youtube .event-logo {
+    height: 0.85rem;
+  }
+
+  .event--block.t-gaming {
+    padding: 3px 4px;
+  }
+
+  .event--block.t-gaming .event-logos {
+    gap: 4px;
+    min-height: 0.95rem;
+  }
+
+  .event--block.t-gaming .event-logo {
+    max-height: 0.95rem;
+    max-width: 46%;
+  }
+
+  .event--point .event-label {
+    left: 2px;
+    right: 2px;
+    font-size: clamp(0.5rem, 1.15vw, 0.625rem);
+    top: calc(-1 * var(--event-label-height) - 3px);
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --layout-offset: 3rem;
@@ -808,14 +917,17 @@ html {
   .event--block {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
+    align-content: flex-start;
     justify-content: space-between;
     gap: 0.5rem;
-    padding: 0 10px;
+    padding: 5px 10px;
     border-radius: 6px;
   }
 
   .event--block .event-title {
+    flex: 1 1 0;
     min-width: 0;
     font-size: var(--event-font-size);
     line-height: 1.15;
@@ -847,7 +959,7 @@ html {
   }
 
   .event--block.t-gaming {
-    padding: 0 10px;
+    padding: 5px 10px;
   }
 
   .event--block.t-gaming .event-logos {
