@@ -49,7 +49,7 @@
       const thisEl = el.querySelector('.trash-week-this');
       if (thisEl) {
         thisEl.hidden = isMatch;
-        thisEl.textContent = isMatch ? '' : `This(${weekOrdinal})`;
+        thisEl.textContent = isMatch ? '' : `This (${weekOrdinal})`;
       }
 
       const baseTitle = el.dataset.baseTitle || el.getAttribute('title') || '';

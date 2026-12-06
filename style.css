@@ -54,7 +54,7 @@
   --shower-clean: #eef9fb;
   --shower-clean-text: #0f6b7a;
   --shower-clean-border: #b7e4ed;
-  --shower-point: #0f8296;
+  --shower-point: #0ea5e9;
   --trash-point: #6b665c;
   --trash-bg: #efede8;
   --trash-text: #4d4942;
@@ -700,11 +700,17 @@ html {
 
 @media (max-width: 640px) {
   :root {
-    --layout-offset: 6.5rem;
+    --layout-offset: 3rem;
     --time-gutter: 3.25rem;
-    --grid-top-padding: calc(var(--event-label-height) + 6px);
-    --grid-bottom-padding: calc(var(--event-label-height) + 6px);
-    --event-font-size: 0.75rem;
+    --event-font-size: 0.8125rem;
+    --event-label-height: 0.875rem;
+    --grid-top-padding: calc(var(--event-label-height) + 8px);
+    --grid-bottom-padding: calc(var(--event-label-height) + 8px);
+    --hour-height: clamp(
+      44px,
+      (100dvh - var(--layout-offset) - var(--grid-top-padding) - var(--grid-bottom-padding)) / var(--hour-count),
+      72px
+    );
   }
 
   .page {
@@ -734,10 +740,10 @@ html {
 
   .mobile-day-nav label {
     flex: 1 0 auto;
-    min-width: 3.25rem;
-    padding: 0.625rem 0.5rem;
+    min-width: 3.5rem;
+    padding: 0.65rem 0.5rem;
     text-align: center;
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     color: var(--text-muted);
     border-bottom: 2px solid transparent;
@@ -768,10 +774,16 @@ html {
   .calendar-scroll {
     overflow-x: hidden;
     touch-action: pan-y;
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   .week-body {
     grid-template-columns: var(--time-gutter) 1fr;
+  }
+
+  .hour-label {
+    font-size: 0.6875rem;
+    padding-right: 6px;
   }
 
   .day-column {
@@ -789,15 +801,69 @@ html {
     display: block;
   }
 
-  .event--block {
-    padding: 2px 6px 3px;
+  .event {
+    --gap: 6px;
   }
 
-  .event--block .event-title,
+  .event--block {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0 10px;
+    border-radius: 6px;
+  }
+
+  .event--block .event-title {
+    min-width: 0;
+    font-size: var(--event-font-size);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .event--block .event-time {
-    white-space: normal;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    white-space: nowrap;
     overflow: visible;
     text-overflow: unset;
-    line-height: 1.2;
+  }
+
+  .event--block.t-commute .event-logo {
+    height: 0.9rem;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .event--block.t-youtube .event-logo {
+    height: 1.05rem;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .event--block.t-gaming {
+    padding: 0 10px;
+  }
+
+  .event--block.t-gaming .event-logos {
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .event--block.t-gaming .event-logo {
+    height: 1.15rem;
+    max-height: 1.15rem;
+    max-width: none;
+    width: auto;
+  }
+
+  .event--point .event-label {
+    font-size: 0.75rem;
+    top: calc(-1 * var(--event-label-height) - 3px);
   }
 }
