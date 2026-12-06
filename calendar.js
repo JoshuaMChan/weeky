@@ -22,6 +22,49 @@
 
   selectDay(new Date().getDay());
 
+  function getThisWeekSaturdayOrdinal(today = new Date()) {
+    const saturday = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate() + (6 - today.getDay())
+    );
+    return Math.ceil(saturday.getDate() / 7);
+  }
+
+  function updateNthSaturdayTrash() {
+    const weekOrdinal = getThisWeekSaturdayOrdinal();
+
+    document.querySelectorAll('[data-nth-weekdays]').forEach((el) => {
+      const targetWeeks = el.dataset.nthWeekdays
+        .split(',')
+        .map((n) => Number.parseInt(n.trim(), 10))
+        .filter((n) => !Number.isNaN(n));
+      const isMatch = targetWeeks.includes(weekOrdinal);
+
+      el.querySelectorAll('[data-week-num]').forEach((numEl) => {
+        const num = Number.parseInt(numEl.dataset.weekNum, 10);
+        numEl.classList.toggle('is-active', num === weekOrdinal);
+      });
+
+      const thisEl = el.querySelector('.trash-week-this');
+      if (thisEl) {
+        thisEl.hidden = isMatch;
+        thisEl.textContent = isMatch ? '' : `This(${weekOrdinal})`;
+      }
+
+      const baseTitle = el.dataset.baseTitle || el.getAttribute('title') || '';
+      if (baseTitle) {
+        el.dataset.baseTitle = baseTitle;
+        const suffix = isMatch
+          ? ` — This Sat: #${weekOrdinal} (Active)`
+          : ` — This Sat: #${weekOrdinal}`;
+        el.setAttribute('title', `${baseTitle}${suffix}`);
+      }
+    });
+  }
+
+  updateNthSaturdayTrash();
+
   const scroll = document.querySelector('.calendar-scroll');
   if (!scroll) return;
 

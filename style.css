@@ -5,9 +5,9 @@
 }
 
 :root {
-  --start-hour: 7;
+  --start-hour: 6;
   --end-hour: 24;
-  --hour-count: 17; /* end-hour − start-hour */
+  --hour-count: 18; /* end-hour − start-hour */
   --layout-offset: 5.5rem; /* page padding + day header */
   --grid-top-padding: calc(var(--event-label-height) + 8px);
   --grid-bottom-padding: calc(var(--event-label-height) + 8px);
@@ -48,9 +48,17 @@
   --japan-red-dark: #9a0024;
   --earth-brown: #8b7355;
   --earth-brown-dark: #6b5744;
-  --workout-blue: #cce8f4;
-  --workout-blue-text: #1565a8;
-  --workout-blue-border: #9ec9e8;
+  --workout-red: #df4326;
+  --workout-red-text: #ffffff;
+  --workout-red-border: #c23319;
+  --shower-clean: #eef9fb;
+  --shower-clean-text: #0f6b7a;
+  --shower-clean-border: #b7e4ed;
+  --shower-point: #0f8296;
+  --trash-point: #6b665c;
+  --trash-bg: #efede8;
+  --trash-text: #4d4942;
+  --trash-border: #cbc6bc;
   --gaming-gray: #e8e8e8;
   --gaming-gray-text: #5f6368;
   --gaming-gray-border: #d8d8d8;
@@ -62,6 +70,18 @@
   --book-cover-border: #6d2f2f;
   --movie-gray-bg: #5c5c5c;
   --movie-gray-text: #f0f0f0;
+  --youtube-bg: #fff1f2;
+  --youtube-text: #1f1f1f;
+  --youtube-border: #f6c4c6;
+  --jr-green-bg: #e3f5e8;
+  --jr-green-text: #006b35;
+  --jr-green-border: #9fd8b0;
+  --piano-black: #18181b;
+  --piano-white: #ffffff;
+  --piano-border: #09090b;
+  --yen-bg: #efe3cf;
+  --yen-text: #5c3d1e;
+  --yen-border: #c5a474;
   --point-color: #1a73e8;
 
   --event-font-size: 0.6875rem;
@@ -303,10 +323,49 @@ html {
   opacity: 0.85;
 }
 
+.event--block.t-commute {
+  background: var(--jr-green-bg);
+  color: var(--jr-green-text);
+  border-color: var(--jr-green-border);
+}
+
+.event--block.t-commute .event-logo {
+  display: block;
+  height: 0.72rem;
+  width: auto;
+  max-width: 100%;
+  margin: 1px 0;
+}
+
+.event--block.t-commute .event-time {
+  color: var(--jr-green-text);
+  opacity: 0.9;
+}
+
 .event--block.t-green {
   background: var(--block-green);
   color: var(--block-green-text);
   border-color: #b7dfb9;
+}
+
+.event--block.t-yen {
+  background: var(--yen-bg);
+  color: var(--yen-text);
+  border-color: var(--yen-border);
+}
+
+.event--block.t-yen .event-time {
+  color: rgba(92, 61, 30, 0.85);
+}
+
+.event--block.t-salad {
+  background: var(--salad-green);
+  color: #fff;
+  border-color: #548f42;
+}
+
+.event--block.t-salad .event-time {
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .event--block.t-yellow {
@@ -319,6 +378,16 @@ html {
   background: var(--block-purple);
   color: var(--block-purple-text);
   border-color: #d7c4ee;
+}
+
+.event--block.t-piano {
+  background: var(--piano-black);
+  color: var(--piano-white);
+  border-color: var(--piano-border);
+}
+
+.event--block.t-piano .event-time {
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .event--block.t-pink {
@@ -341,6 +410,24 @@ html {
   background: var(--movie-gray-bg);
   color: var(--movie-gray-text);
   border-color: #3a3a3a;
+}
+
+.event--block.t-youtube {
+  background: var(--youtube-bg);
+  color: var(--youtube-text);
+  border-color: var(--youtube-border);
+}
+
+.event--block.t-youtube .event-logo {
+  display: block;
+  height: 0.9rem;
+  width: auto;
+  max-width: 100%;
+  margin: 1px 0;
+}
+
+.event--block.t-youtube .event-time {
+  color: #5f6368;
 }
 
 .event--block.t-gaming {
@@ -380,10 +467,33 @@ html {
 }
 
 .event--block.t-workout {
-  background: var(--workout-blue);
-  color: var(--workout-blue-text);
-  border-color: var(--workout-blue-border);
+  background: var(--workout-red);
+  color: var(--workout-red-text);
+  border-color: var(--workout-red-border);
   z-index: 3;
+}
+
+.event--block.t-workout .event-time {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.event--block.t-shower {
+  background: var(--shower-clean);
+  color: var(--shower-clean-text);
+  border-color: var(--shower-clean-border);
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+}
+
+.event--block.t-shower .event-title {
+  min-width: 0;
+}
+
+.event--block.t-trash {
+  background: var(--trash-bg);
+  color: var(--trash-text);
+  border-color: var(--trash-border);
 }
 
 .event--block.t-earth {
@@ -464,6 +574,58 @@ html {
 
 .event--point.t-bed .event-label {
   color: var(--night-blue);
+  top: 7px;
+}
+
+.event--point.t-trash {
+  color: var(--trash-point);
+}
+
+.event--point.t-trash::before {
+  background: var(--trash-point);
+}
+
+.event--point.t-trash::after {
+  background: var(--trash-point);
+  box-shadow: 0 0 0 1px var(--trash-point);
+}
+
+.event--point.t-trash .event-label {
+  color: var(--trash-point);
+}
+
+.event--point.t-trash [data-week-num].is-active {
+  color: #15803d;
+  background: #dcfce7;
+  border-radius: 2px;
+  padding: 0 2px;
+  font-weight: 700;
+}
+
+.event--point.t-trash .trash-week-this {
+  margin-left: 3px;
+  color: var(--block-red-text);
+}
+
+.event--point.t-shower {
+  color: var(--shower-point);
+}
+
+.event--point.t-shower::before {
+  background: var(--shower-point);
+}
+
+.event--point.t-shower::after {
+  background: var(--shower-point);
+  box-shadow: 0 0 0 1px var(--shower-point);
+}
+
+.event--point.t-shower .event-label {
+  color: var(--shower-point);
+}
+
+.event--point.event--point-below .event-label {
+  top: 7px;
 }
 
 .event--point {

@@ -1,54 +1,55 @@
 <!DOCTYPE html>
 <html lang="">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Weekly Routine</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="shortcut icon" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <!--
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Routine</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="shortcut icon" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!--
       ═══════════════════════════════════════════════════════════
       编辑指南
 
-      时间：距午夜分钟数（7:00 → 420，7:30 → 450，9:30 → 570，10:00 → 600）
+      时间：距午夜分钟数（6:00 → 360，6:15 → 375，7:00 → 420，7:30 → 450，7:45 → 465，9:30 → 570，10:00 → 600）
 
       线段时间：class="event event--block"  + --start / --end
       时间点：  class="event event--point"  + --start
       并行：    --lane: 0 和 --lane: 1，--lanes: 2
-      颜色：    t-wakeup | t-bed | t-blue | t-earth | t-starbucks | t-japan | t-movie | t-purple | t-pink | t-sunrise | t-gaming | t-workout | t-literature
-      用餐时间：左侧 11:00、17:00 标签（沙拉绿 🥗）
+      颜色：    t-wakeup | t-bed | t-blue | t-earth | t-starbucks | t-japan | t-movie | t-purple | t-pink | t-sunrise | t-gaming | t-workout | t-literature | t-shower | t-trash | t-commute | t-youtube | t-salad | t-piano | t-yen
       午夜：    0:00 → 1440（或次日 0 → 1440）
       ═══════════════════════════════════════════════════════════
     -->
 
-    <main class="page">
-      <div class="calendar">
-        <div class="calendar-view">
-          <input type="radio" name="day" id="day-0" class="mobile-day-input" />
-          <input type="radio" name="day" id="day-1" class="mobile-day-input" />
-          <input type="radio" name="day" id="day-2" class="mobile-day-input" />
-          <input type="radio" name="day" id="day-3" class="mobile-day-input" />
-          <input type="radio" name="day" id="day-4" class="mobile-day-input" />
-          <input type="radio" name="day" id="day-5" class="mobile-day-input" />
-          <input type="radio" name="day" id="day-6" class="mobile-day-input" />
+  <main class="page">
+    <div class="calendar">
+      <div class="calendar-view">
+        <input type="radio" name="day" id="day-0" class="mobile-day-input" />
+        <input type="radio" name="day" id="day-1" class="mobile-day-input" />
+        <input type="radio" name="day" id="day-2" class="mobile-day-input" />
+        <input type="radio" name="day" id="day-3" class="mobile-day-input" />
+        <input type="radio" name="day" id="day-4" class="mobile-day-input" />
+        <input type="radio" name="day" id="day-5" class="mobile-day-input" />
+        <input type="radio" name="day" id="day-6" class="mobile-day-input" />
 
-          <nav class="mobile-day-nav" aria-label="Select day">
-            <label for="day-0">Sun ☀️</label>
-            <label for="day-1">Mon 🌙</label>
-            <label for="day-2">Tue 🔥</label>
-            <label for="day-3">Wed 💧</label>
-            <label for="day-4">Thu 🪵</label>
-            <label for="day-5">Fri 🥇</label>
-            <label for="day-6">Sat 🌍</label>
-          </nav>
+        <nav class="mobile-day-nav" aria-label="Select day">
+          <label for="day-0">Sun ☀️</label>
+          <label for="day-1">Mon 🌙</label>
+          <label for="day-2">Tue 🔥</label>
+          <label for="day-3">Wed 💧</label>
+          <label for="day-4">Thu 🪵</label>
+          <label for="day-5">Fri 🥇</label>
+          <label for="day-6">Sat 🌍</label>
+        </nav>
 
-          <div class="calendar-scroll">
-            <div class="calendar-inner">
-              <div class="week-header">
+        <div class="calendar-scroll">
+          <div class="calendar-inner">
+            <div class="week-header">
               <div class="corner"></div>
               <div class="day-head">Sun ☀️</div>
               <div class="day-head">Mon 🌙</div>
@@ -57,21 +58,22 @@
               <div class="day-head">Thu 🪵</div>
               <div class="day-head">Fri 🥇</div>
               <div class="day-head">Sat 🌍</div>
-              </div>
+            </div>
 
             <div class="week-body">
               <div class="time-gutter">
+                <div class="hour-label"><span>06:00</span></div>
                 <div class="hour-label"><span>07:00</span></div>
                 <div class="hour-label"><span>08:00</span></div>
                 <div class="hour-label"><span>09:00</span></div>
                 <div class="hour-label"><span>10:00</span></div>
-                <div class="hour-label hour-label--meal"><span>🥗 11:00</span></div>
+                <div class="hour-label"><span>11:00</span></div>
                 <div class="hour-label"><span>12:00</span></div>
                 <div class="hour-label"><span>13:00</span></div>
                 <div class="hour-label"><span>14:00</span></div>
                 <div class="hour-label"><span>15:00</span></div>
                 <div class="hour-label"><span>16:00</span></div>
-                <div class="hour-label hour-label--meal"><span>🥗 17:00</span></div>
+                <div class="hour-label"><span>17:00</span></div>
                 <div class="hour-label"><span>18:00</span></div>
                 <div class="hour-label"><span>19:00</span></div>
                 <div class="hour-label"><span>20:00</span></div>
@@ -83,6 +85,49 @@
 
               <!-- ═══ SUN ═══ -->
               <div class="day-column">
+                <div class="event event--point t-wakeup" style="--start: 360">
+                  <span class="event-label">Wake Up 🌅</span>
+                </div>
+                <div class="event event--block t-workout" style="--start: 375; --end: 420" title="Cardio">
+                  <span class="event-title">Work Out 🏃</span>
+                  <span class="event-time">6:15 – 7:00</span>
+                </div>
+                <div class="event event--point t-shower" style="--start: 450" title="7:30 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--block t-gaming" style="--start: 480; --end: 645">
+                  <div class="event-logos">
+                    <img class="event-logo" src="assets/nintendo-switch2-logo.svg" alt="Nintendo Switch 2" />
+                    <img class="event-logo" src="assets/ps5-logo.svg" alt="PS5" />
+                  </div>
+                  <span class="event-time">8:00 – 10:45</span>
+                </div>
+                <div class="event event--block t-salad" style="--start: 660; --end: 735">
+                  <span class="event-title">Cooking &amp; Meal 🥗</span>
+                  <span class="event-time">11:00 – 12:15</span>
+                </div>
+                <div class="event event--block t-gaming" style="--start: 750; --end: 1140">
+                  <div class="event-logos">
+                    <img class="event-logo" src="assets/nintendo-switch2-logo.svg" alt="Nintendo Switch 2" />
+                    <img class="event-logo" src="assets/ps5-logo.svg" alt="PS5" />
+                  </div>
+                  <span class="event-time">12:30 – 19:00</span>
+                </div>
+                <div class="event event--block t-salad" style="--start: 1155; --end: 1230">
+                  <span class="event-title">Cooking &amp; Meal 🥗</span>
+                  <span class="event-time">19:15 – 20:30</span>
+                </div>
+                <div class="event event--block t-youtube" style="--start: 1245; --end: 1305">
+                  <img class="event-logo" src="assets/youtube-logo.svg" alt="YouTube" />
+                  <span class="event-time">20:45 – 21:45</span>
+                </div>
+                <div class="event event--point event--point-below t-shower" style="--start: 1320" title="22:00 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--point t-bed" style="--start: 1380">
+                  <span class="event-label">Go to Bed 🌃</span>
+                </div>
+                <!-- 旧日程参考
                 <div class="event event--point t-wakeup" style="--start: 420">
                   <span class="event-label">Wake Up 🌅</span>
                 </div>
@@ -104,10 +149,48 @@
                 <div class="event event--point t-bed" style="--start: 1440">
                   <span class="event-label">Go to Bed 🌃</span>
                 </div>
+                -->
               </div>
 
               <!-- ═══ MON ═══ -->
               <div class="day-column">
+                <div class="event event--point t-wakeup" style="--start: 360">
+                  <span class="event-label">Wake Up 🌅</span>
+                </div>
+                <div class="event event--block t-workout" style="--start: 375; --end: 420" title="Upper Body">
+                  <span class="event-title">Work Out 💪</span>
+                  <span class="event-time">6:15 – 7:00</span>
+                </div>
+                <div class="event event--point t-shower" style="--start: 450" title="7:30 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--block t-commute" style="--start: 490; --end: 530">
+                  <img class="event-logo" src="assets/jr-logo.svg" alt="JR" />
+                  <span class="event-time">8:10 – 8:50</span>
+                </div>
+                <div class="event event--block t-blue" style="--start: 540; --end: 1080">
+                  <span class="event-title">Work 💼</span>
+                  <span class="event-time">9:00 – 18:00</span>
+                </div>
+                <div class="event event--block t-commute" style="--start: 1100; --end: 1140">
+                  <img class="event-logo" src="assets/jr-logo.svg" alt="JR" />
+                  <span class="event-time">18:20 – 19:00</span>
+                </div>
+                <div class="event event--block t-salad" style="--start: 1155; --end: 1230">
+                  <span class="event-title">Cooking &amp; Meal 🥗</span>
+                  <span class="event-time">19:15 – 20:30</span>
+                </div>
+                <div class="event event--block t-piano" style="--start: 1245; --end: 1305">
+                  <span class="event-title">Piano 🎹</span>
+                  <span class="event-time">20:45 – 21:45</span>
+                </div>
+                <div class="event event--point event--point-below t-shower" style="--start: 1320" title="22:00 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--point t-bed" style="--start: 1380">
+                  <span class="event-label">Go to Bed 🌃</span>
+                </div>
+                <!-- 旧日程参考
                 <div class="event event--point t-wakeup" style="--start: 420">
                   <span class="event-label">Wake Up 🌅</span>
                 </div>
@@ -130,10 +213,51 @@
                 <div class="event event--point t-bed" style="--start: 1440">
                   <span class="event-label">Go to Bed 🌃</span>
                 </div>
+                -->
               </div>
 
               <!-- ═══ TUE ═══ -->
               <div class="day-column">
+                <div class="event event--point t-wakeup" style="--start: 360">
+                  <span class="event-label">Wake Up 🌅</span>
+                </div>
+                <div class="event event--block t-workout" style="--start: 375; --end: 420" title="Leg Day">
+                  <span class="event-title">Work Out 🦵</span>
+                  <span class="event-time">6:15 – 7:00</span>
+                </div>
+                <div class="event event--point t-shower" style="--start: 450" title="7:30 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--point t-trash" style="--start: 480" title="8:00 Trash: Burnable">
+                  <span class="event-label">Trash 🔥</span>
+                </div>
+                <div class="event event--block t-commute" style="--start: 490; --end: 530">
+                  <img class="event-logo" src="assets/jr-logo.svg" alt="JR" />
+                  <span class="event-time">8:10 – 8:50</span>
+                </div>
+                <div class="event event--block t-blue" style="--start: 540; --end: 1080">
+                  <span class="event-title">Work 💼</span>
+                  <span class="event-time">9:00 – 18:00</span>
+                </div>
+                <div class="event event--block t-commute" style="--start: 1100; --end: 1140">
+                  <img class="event-logo" src="assets/jr-logo.svg" alt="JR" />
+                  <span class="event-time">18:20 – 19:00</span>
+                </div>
+                <div class="event event--block t-salad" style="--start: 1155; --end: 1230">
+                  <span class="event-title">Cooking &amp; Meal 🥗</span>
+                  <span class="event-time">19:15 – 20:30</span>
+                </div>
+                <div class="event event--block t-pink" style="--start: 1245; --end: 1305">
+                  <span class="event-title">Drawing 🎨</span>
+                  <span class="event-time">20:45 – 21:45</span>
+                </div>
+                <div class="event event--point event--point-below t-shower" style="--start: 1320" title="22:00 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--point t-bed" style="--start: 1380">
+                  <span class="event-label">Go to Bed 🌃</span>
+                </div>
+                <!-- 旧日程参考
                 <div class="event event--point t-wakeup" style="--start: 420">
                   <span class="event-label">Wake Up 🌅</span>
                 </div>
@@ -160,10 +284,48 @@
                 <div class="event event--point t-bed" style="--start: 1440">
                   <span class="event-label">Go to Bed 🌃</span>
                 </div>
+                -->
               </div>
 
               <!-- ═══ WED ═══ -->
               <div class="day-column">
+                <div class="event event--point t-wakeup" style="--start: 360">
+                  <span class="event-label">Wake Up 🌅</span>
+                </div>
+                <div class="event event--block t-workout" style="--start: 375; --end: 420" title="Upper Body">
+                  <span class="event-title">Work Out 💪</span>
+                  <span class="event-time">6:15 – 7:00</span>
+                </div>
+                <div class="event event--point t-shower" style="--start: 450" title="7:30 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--block t-commute" style="--start: 490; --end: 530">
+                  <img class="event-logo" src="assets/jr-logo.svg" alt="JR" />
+                  <span class="event-time">8:10 – 8:50</span>
+                </div>
+                <div class="event event--block t-blue" style="--start: 540; --end: 1080">
+                  <span class="event-title">Work 💼</span>
+                  <span class="event-time">9:00 – 18:00</span>
+                </div>
+                <div class="event event--block t-commute" style="--start: 1100; --end: 1140">
+                  <img class="event-logo" src="assets/jr-logo.svg" alt="JR" />
+                  <span class="event-time">18:20 – 19:00</span>
+                </div>
+                <div class="event event--block t-salad" style="--start: 1155; --end: 1230">
+                  <span class="event-title">Cooking &amp; Meal 🥗</span>
+                  <span class="event-time">19:15 – 20:30</span>
+                </div>
+                <div class="event event--block t-piano" style="--start: 1245; --end: 1305">
+                  <span class="event-title">Piano 🎹</span>
+                  <span class="event-time">20:45 – 21:45</span>
+                </div>
+                <div class="event event--point event--point-below t-shower" style="--start: 1320" title="22:00 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--point t-bed" style="--start: 1380">
+                  <span class="event-label">Go to Bed 🌃</span>
+                </div>
+                <!-- 旧日程参考
                 <div class="event event--point t-wakeup" style="--start: 420">
                   <span class="event-label">Wake Up 🌅</span>
                 </div>
@@ -190,10 +352,51 @@
                 <div class="event event--point t-bed" style="--start: 1440">
                   <span class="event-label">Go to Bed 🌃</span>
                 </div>
+                -->
               </div>
 
               <!-- ═══ THU ═══ -->
               <div class="day-column">
+                <div class="event event--point t-wakeup" style="--start: 360">
+                  <span class="event-label">Wake Up 🌅</span>
+                </div>
+                <div class="event event--block t-workout" style="--start: 375; --end: 420" title="Leg Day">
+                  <span class="event-title">Work Out 🦵</span>
+                  <span class="event-time">6:15 – 7:00</span>
+                </div>
+                <div class="event event--point t-shower" style="--start: 450" title="7:30 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--point t-trash" style="--start: 480" title="8:00 Trash: Recyclables">
+                  <span class="event-label">Trash ♻️</span>
+                </div>
+                <div class="event event--block t-commute" style="--start: 490; --end: 530">
+                  <img class="event-logo" src="assets/jr-logo.svg" alt="JR" />
+                  <span class="event-time">8:10 – 8:50</span>
+                </div>
+                <div class="event event--block t-blue" style="--start: 540; --end: 1080">
+                  <span class="event-title">Work 💼</span>
+                  <span class="event-time">9:00 – 18:00</span>
+                </div>
+                <div class="event event--block t-commute" style="--start: 1100; --end: 1140">
+                  <img class="event-logo" src="assets/jr-logo.svg" alt="JR" />
+                  <span class="event-time">18:20 – 19:00</span>
+                </div>
+                <div class="event event--block t-salad" style="--start: 1155; --end: 1230">
+                  <span class="event-title">Cooking &amp; Meal 🥗</span>
+                  <span class="event-time">19:15 – 20:30</span>
+                </div>
+                <div class="event event--block t-pink" style="--start: 1245; --end: 1305">
+                  <span class="event-title">Drawing 🎨</span>
+                  <span class="event-time">20:45 – 21:45</span>
+                </div>
+                <div class="event event--point event--point-below t-shower" style="--start: 1320" title="22:00 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--point t-bed" style="--start: 1380">
+                  <span class="event-label">Go to Bed 🌃</span>
+                </div>
+                <!-- 旧日程参考
                 <div class="event event--point t-wakeup" style="--start: 420">
                   <span class="event-label">Wake Up 🌅</span>
                 </div>
@@ -220,10 +423,51 @@
                 <div class="event event--point t-bed" style="--start: 1440">
                   <span class="event-label">Go to Bed 🌃</span>
                 </div>
+                -->
               </div>
 
               <!-- ═══ FRI ═══ -->
               <div class="day-column">
+                <div class="event event--point t-wakeup" style="--start: 360">
+                  <span class="event-label">Wake Up 🌅</span>
+                </div>
+                <div class="event event--block t-workout" style="--start: 375; --end: 420" title="Upper Body">
+                  <span class="event-title">Work Out 💪</span>
+                  <span class="event-time">6:15 – 7:00</span>
+                </div>
+                <div class="event event--point t-shower" style="--start: 450" title="7:30 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--point t-trash" style="--start: 480" title="8:00 Trash: Burnable &amp; Bottles/Cans">
+                  <span class="event-label">Trash 🔥🥫</span>
+                </div>
+                <div class="event event--block t-commute" style="--start: 490; --end: 530">
+                  <img class="event-logo" src="assets/jr-logo.svg" alt="JR" />
+                  <span class="event-time">8:10 – 8:50</span>
+                </div>
+                <div class="event event--block t-blue" style="--start: 540; --end: 1080">
+                  <span class="event-title">Work 💼</span>
+                  <span class="event-time">9:00 – 18:00</span>
+                </div>
+                <div class="event event--block t-commute" style="--start: 1100; --end: 1140">
+                  <img class="event-logo" src="assets/jr-logo.svg" alt="JR" />
+                  <span class="event-time">18:20 – 19:00</span>
+                </div>
+                <div class="event event--block t-salad" style="--start: 1155; --end: 1230">
+                  <span class="event-title">Cooking &amp; Meal 🥗</span>
+                  <span class="event-time">19:15 – 20:30</span>
+                </div>
+                <div class="event event--block t-piano" style="--start: 1245; --end: 1305">
+                  <span class="event-title">Piano 🎹</span>
+                  <span class="event-time">20:45 – 21:45</span>
+                </div>
+                <div class="event event--point event--point-below t-shower" style="--start: 1320" title="22:00 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--point t-bed" style="--start: 1380">
+                  <span class="event-label">Go to Bed 🌃</span>
+                </div>
+                <!-- 旧日程参考
                 <div class="event event--point t-wakeup" style="--start: 420">
                   <span class="event-label">Wake Up 🌅</span>
                 </div>
@@ -246,10 +490,60 @@
                 <div class="event event--point t-bed" style="--start: 1440">
                   <span class="event-label">Go to Bed 🌃</span>
                 </div>
+                -->
               </div>
 
               <!-- ═══ SAT ═══ -->
               <div class="day-column">
+                <div class="event event--point t-wakeup" style="--start: 360">
+                  <span class="event-label">Wake Up 🌅</span>
+                </div>
+                <div class="event event--block t-workout" style="--start: 375; --end: 420" title="Leg Day">
+                  <span class="event-title">Work Out 🦵</span>
+                  <span class="event-time">6:15 – 7:00</span>
+                </div>
+                <div class="event event--point t-shower" style="--start: 450" title="7:30 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div
+                  class="event event--point t-trash"
+                  style="--start: 480"
+                  title="8:00 Trash: Metal (1st &amp; 3rd Sat)"
+                  data-nth-weekdays="1,3"
+                >
+                  <span class="event-label">Trash 🔩 (<span data-week-num="1">1</span>・<span data-week-num="3">3</span>)<span class="trash-week-this" hidden></span></span>
+                </div>
+                <div class="event event--block t-trash" style="--start: 490; --end: 530">
+                  <span class="event-title">Chores 🧹</span>
+                  <span class="event-time">8:10 – 8:50</span>
+                </div>
+                <div class="event event--block t-japan" style="--start: 540; --end: 645">
+                  <span class="event-title">Japanese Study 🇯🇵</span>
+                  <span class="event-time">9:00 – 10:45</span>
+                </div>
+                <div class="event event--block t-salad" style="--start: 660; --end: 735">
+                  <span class="event-title">Cooking &amp; Meal 🥗</span>
+                  <span class="event-time">11:00 – 12:15</span>
+                </div>
+                <div class="event event--block t-yen" style="--start: 750; --end: 1140">
+                  <span class="event-title">Shopping 🛍️</span>
+                  <span class="event-time">12:30 – 19:00</span>
+                </div>
+                <div class="event event--block t-salad" style="--start: 1155; --end: 1230">
+                  <span class="event-title">Cooking &amp; Meal 🥗</span>
+                  <span class="event-time">19:15 – 20:30</span>
+                </div>
+                <div class="event event--block t-pink" style="--start: 1245; --end: 1305">
+                  <span class="event-title">Drawing 🎨</span>
+                  <span class="event-time">20:45 – 21:45</span>
+                </div>
+                <div class="event event--point event--point-below t-shower" style="--start: 1320" title="22:00 Shower">
+                  <span class="event-label">Shower 🚿</span>
+                </div>
+                <div class="event event--point t-bed" style="--start: 1380">
+                  <span class="event-label">Go to Bed 🌃</span>
+                </div>
+                <!-- 旧日程参考
                 <div class="event event--point t-wakeup" style="--start: 420">
                   <span class="event-label">Wake Up 🌅</span>
                 </div>
@@ -276,13 +570,15 @@
                 <div class="event event--point t-bed" style="--start: 1440">
                   <span class="event-label">Go to Bed 🌃</span>
                 </div>
-              </div>
+                -->
               </div>
             </div>
           </div>
         </div>
       </div>
-    </main>
-    <script src="calendar.js"></script>
-  </body>
+    </div>
+  </main>
+  <script src="calendar.js"></script>
+</body>
+
 </html>
