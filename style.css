@@ -48,9 +48,9 @@
   --japan-red-dark: #9a0024;
   --earth-brown: #8b7355;
   --earth-brown-dark: #6b5744;
-  --workout-red: #df4326;
+  --workout-red: #f72a11;
   --workout-red-text: #ffffff;
-  --workout-red-border: #c23319;
+  --workout-red-border: #d41f09;
   --shower-clean: #eef9fb;
   --shower-clean-text: #0f6b7a;
   --shower-clean-border: #b7e4ed;
@@ -82,6 +82,9 @@
   --yen-bg: #efe3cf;
   --yen-text: #5c3d1e;
   --yen-border: #c5a474;
+  --sunflower-bg: #f0b92b;
+  --sunflower-text: #3e2712;
+  --sunflower-border: #c78a14;
   --point-color: #1a73e8;
 
   --event-font-size: 0.6875rem;
@@ -387,13 +390,24 @@ html {
 }
 
 .event--block.t-piano .event-time {
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--piano-white);
+  opacity: 1;
 }
 
 .event--block.t-pink {
   background: var(--block-pink);
   color: var(--block-pink-text);
   border-color: #f5c2d4;
+}
+
+.event--block.t-sunflower {
+  background: var(--sunflower-bg);
+  color: var(--sunflower-text);
+  border-color: var(--sunflower-border);
+}
+
+.event--block.t-sunflower .event-time {
+  color: rgba(62, 39, 18, 0.85);
 }
 
 .event--block.t-literature {
